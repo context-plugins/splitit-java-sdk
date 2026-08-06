@@ -15,7 +15,7 @@ The API client can be initialized as follows:
 
 ```java
 import com.splitit.sandbox.webapiv3.Environment;
-import com.splitit.sandbox.webapiv3.SplititWebApiV3Client;
+import com.splitit.sandbox.webapiv3.SplititClient;
 import com.splitit.sandbox.webapiv3.authentication.Oauth2ProductionModel;
 import com.splitit.sandbox.webapiv3.authentication.Oauth2SandboxModel;
 import com.splitit.sandbox.webapiv3.exceptions.ApiException;
@@ -29,7 +29,7 @@ import org.slf4j.event.Level;
 
 public class Program {
     public static void main(String[] args) {
-        SplititWebApiV3Client client = new SplititWebApiV3Client.Builder()
+        SplititClient client = new SplititClient.Builder()
             .loggingConfig(builder -> builder
                     .level(Level.DEBUG)
                     .requestConfig(logConfigBuilder -> logConfigBuilder.body(true))

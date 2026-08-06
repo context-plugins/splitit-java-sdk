@@ -24,10 +24,10 @@ To configure the SDK to use a proxy server, initialize the proxy configuration d
 ## Usage Example
 
 ```java
-import com.splitit.sandbox.webapiv3.SplititWebApiV3Client;
+import com.splitit.sandbox.webapiv3.SplititClient;
 import com.splitit.sandbox.webapiv3.http.client.HttpProxyConfiguration;
 
-SplititWebApiV3Client client = new SplititWebApiV3Client.Builder()
+SplititClient client = new SplititClient.Builder()
   .httpClientConfig(configBuilder -> configBuilder
       .proxyConfig(new HttpProxyConfiguration.Builder("http://localhost",
           8080).auth("username", "password")))

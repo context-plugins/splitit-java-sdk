@@ -73,12 +73,12 @@ As we are using `org.apache.logging.log4j` dependency which itself provides its 
 
 ### Client Initialization with Custom Logger
 
-The following example uses the `LoggerFactory.getLogger` to get the underlying log4j implementation from the project's build path for SplititWebApiV3Client initialization.
+The following example uses the `LoggerFactory.getLogger` to get the underlying log4j implementation from the project's build path for SplititClient initialization.
 
 ```java
 package examples;
 
-import com.splitit.sandbox.webapiv3.SplititWebApiV3Client;
+import com.splitit.sandbox.webapiv3.SplititClient;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.event.Level;
@@ -87,7 +87,7 @@ public class App {
     private static final Logger CUSTOM_LOGGER = LoggerFactory.getLogger(App.class);
 
     public static void main(String[] args) {
-        SplititWebApiV3Client client = new SplititWebApiV3Client.Builder()
+        SplititClient client = new SplititClient.Builder()
             .loggingConfig(builder -> builder
                 .logger(CUSTOM_LOGGER)
                 .level(Level.DEBUG)

@@ -28,7 +28,7 @@ Documentation for accessing and setting credentials for OAuth2-production.
 You must initialize the client with *OAuth 2.0 Client Credentials Grant* credentials as shown in the following code snippet. This will fetch the OAuth token automatically when any of the endpoints, requiring *OAuth 2.0 Client Credentials Grant* authentication, are called.
 
 ```java
-import com.splitit.sandbox.webapiv3.SplititWebApiV3Client;
+import com.splitit.sandbox.webapiv3.SplititClient;
 import com.splitit.sandbox.webapiv3.authentication.Oauth2ProductionModel;
 import com.splitit.sandbox.webapiv3.exceptions.ApiException;
 import com.splitit.sandbox.webapiv3.models.OauthScopeOauth2Production;
@@ -38,7 +38,7 @@ import java.util.Arrays;
 
 public class Program {
     public static void main(String[] args) {
-        SplititWebApiV3Client client = new SplititWebApiV3Client.Builder()
+        SplititClient client = new SplititClient.Builder()
             .oauth2ProductionCredentials(new Oauth2ProductionModel.Builder(
                     "OAuthClientId",
                     "OAuthClientSecret"
@@ -71,7 +71,7 @@ Scopes enable your application to only request access to the resources it needs 
 Whenever the OAuth Token gets updated, the provided callback implementation will be executed. For instance, you may use it to store your access token whenever it gets updated.
 
 ```java
-import com.splitit.sandbox.webapiv3.SplititWebApiV3Client;
+import com.splitit.sandbox.webapiv3.SplititClient;
 import com.splitit.sandbox.webapiv3.exceptions.ApiException;
 import com.splitit.sandbox.webapiv3.models.OauthScopeOauth2Production;
 import com.splitit.sandbox.webapiv3.models.OauthToken;
@@ -80,7 +80,7 @@ import java.util.Arrays;
 
 public class Program {
     public static void main(String[] args) {
-        SplititWebApiV3Client client = new SplititWebApiV3Client.Builder()
+        SplititClient client = new SplititClient.Builder()
             .oauth2ProductionCredentials(new Oauth2ProductionModel.Builder(
                     "OAuthClientId",
                     "OAuthClientSecret"
@@ -104,7 +104,7 @@ public class Program {
 To authorize a client using a stored access token, set up the `oauthTokenProvider` in `Oauth2ProductionModel` builder along with the other auth parameters before creating the client:
 
 ```java
-import com.splitit.sandbox.webapiv3.SplititWebApiV3Client;
+import com.splitit.sandbox.webapiv3.SplititClient;
 import com.splitit.sandbox.webapiv3.exceptions.ApiException;
 import com.splitit.sandbox.webapiv3.models.OauthScopeOauth2Production;
 import com.splitit.sandbox.webapiv3.models.OauthToken;
@@ -113,7 +113,7 @@ import java.util.Arrays;
 
 public class Program {
     public static void main(String[] args) {
-        SplititWebApiV3Client client = new SplititWebApiV3Client.Builder()
+        SplititClient client = new SplititClient.Builder()
             .oauth2ProductionCredentials(new Oauth2ProductionModel.Builder(
                     "OAuthClientId",
                     "OAuthClientSecret"
